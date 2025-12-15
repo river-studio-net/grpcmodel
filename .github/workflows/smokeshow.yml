@@ -28,7 +28,7 @@ jobs:
           cache-dependency-glob: |
             pyproject.toml
       - run: uv sync --extra test
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v7
         with:
           name: coverage-html
           path: htmlcov
