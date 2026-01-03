@@ -1,7 +1,6 @@
 from typing import Optional
 
-from grpcmodel import Field, Session, SQLModel, create_engine, select
-from grpcmodel.pool import StaticPool
+from grpcmodel import Field, Session, SQLModel, StaticPool, create_engine, select
 
 
 def test_fields() -> None:

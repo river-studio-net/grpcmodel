@@ -1,4 +1,4 @@
-from grpcmodel.default import Default
+from grpcmodel import Default
 
 
 def test_default_bool() -> None:

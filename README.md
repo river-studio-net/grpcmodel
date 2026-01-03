@@ -55,27 +55,27 @@ This fork extends SQLModel with seamless Protocol Buffers (protobuf) and gRPC su
 2. **Automatic Descriptor Generation**: Protobuf descriptors are automatically synthesized from your SQLModel class definitions, with intelligent type inference from Python type annotations.
 
 3. **Full Protobuf API**: All standard protobuf methods are implemented:
-   - `SerializeToString()` / `serialize_to_string()` - Serialize to binary
-   - `ParseFromString()` / `parse_from_string()` - Deserialize from binary
-   - `MergeFrom()` / `merge_from()` - Merge from another message
-   - `Clear()` / `clear()` - Reset to defaults
-   - `HasField()` / `has_field()` - Check field presence
-   - And more...
+   * `SerializeToString()` / `serialize_to_string()` - Serialize to binary
+   * `ParseFromString()` / `parse_from_string()` - Deserialize from binary
+   * `MergeFrom()` / `merge_from()` - Merge from another message
+   * `Clear()` / `clear()` - Reset to defaults
+   * `HasField()` / `has_field()` - Check field presence
+   * And more...
 
 4. **Type Inference**: Automatically maps Python types to protobuf field types:
-   - `int` → `TYPE_INT64`
-   - `float` → `TYPE_DOUBLE`
-   - `bool` → `TYPE_BOOL`
-   - `str` → `TYPE_STRING`
-   - `bytes` → `TYPE_BYTES`
-   - Lists/tuples → `LABEL_REPEATED`
+   * `int` → `TYPE_INT64`
+   * `float` → `TYPE_DOUBLE`
+   * `bool` → `TYPE_BOOL`
+   * `str` → `TYPE_STRING`
+   * `bytes` → `TYPE_BYTES`
+   * Lists/tuples → `LABEL_REPEATED`
 
 5. **Custom Field Descriptors**: Optionally provide custom protobuf field descriptors via `Field(grpc_descriptor=...)` for fine-grained control.
 
 ### Example: Using SQLModel with gRPC
 
 ```Python
-from sqlmodel import Field, SQLModel
+from grpcmodel import Field, SQLModel
 
 class Hero(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
@@ -121,8 +121,9 @@ $ uv pip install git+https://github.com/YOUR_USERNAME/grpcmodel.git
 </div>
 
 **Note**: For the original SQLModel without protobuf support, install from PyPI:
+
 ```console
-$ uv pip install sqlmodel
+uv pip install sqlmodel
 ```
 
 ## Example
@@ -153,7 +154,7 @@ And you want it to have this data:
 Then you could create a **SQLModel** model like this:
 
 ```Python
-from sqlmodel import Field, SQLModel
+from grpcmodel import Field, SQLModel
 
 
 class Hero(SQLModel, table=True):
@@ -196,7 +197,7 @@ And **inline errors**:
 You can learn a lot more about **SQLModel** by quickly following the **tutorial**, but if you need a taste right now of how to put all that together and save to the database, you can do this:
 
 ```Python hl_lines="16  19  21-25"
-from sqlmodel import Field, Session, SQLModel, create_engine
+from grpcmodel import Field, Session, SQLModel, create_engine
 
 
 class Hero(SQLModel, table=True):
@@ -230,7 +231,7 @@ That will save a **SQLite** database with the 3 heroes.
 Then you could write queries to select from that same database, for example with:
 
 ```Python hl_lines="13-17"
-from sqlmodel import Field, Session, SQLModel, create_engine, select
+from grpcmodel import Field, Session, SQLModel, create_engine, select
 
 
 class Hero(SQLModel, table=True):
@@ -268,16 +269,16 @@ And at the same time, ✨ it is also a **Pydantic** model ✨. You can use inher
 
 This fork maintains 100% compatibility with the original SQLModel while adding:
 
-- ✅ All original SQLModel features work exactly as before
-- ✅ New protobuf/gRPC capabilities seamlessly integrated
-- ✅ Automatic descriptor generation (no extra code needed)
-- ✅ Backward compatible - existing code continues to work
+* ✅ All original SQLModel features work exactly as before
+* ✅ New protobuf/gRPC capabilities seamlessly integrated
+* ✅ Automatic descriptor generation (no extra code needed)
+* ✅ Backward compatible - existing code continues to work
 
 ## Contributing
 
 This is a fork of the original SQLModel. For issues and contributions related to:
-- **Core SQLModel features**: Please refer to the [original SQLModel repository](https://github.com/fastapi/sqlmodel)
-- **Protobuf/gRPC features**: Please open issues in this repository
+* **Core SQLModel features**: Please refer to the [original SQLModel repository](https://github.com/fastapi/sqlmodel)
+* **Protobuf/gRPC features**: Please open issues in this repository
 
 ## License
 

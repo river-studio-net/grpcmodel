@@ -64,7 +64,7 @@ body:
         If I (or someone) can copy it, run it, and see it right away, there's a much higher chance I (or someone) will be able to help you.
 
       placeholder: |
-        from sqlmodel import Field, Session, SQLModel, create_engine
+        from grpcmodel import Field, Session, SQLModel, create_engine
 
 
         class Hero(SQLModel, table=True):
