@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+message Outer { map<string, Project> projects = 3; }
+
+message Project {
+  string name = 1;
+  string description = 2;
+  string owner = 3;
+}

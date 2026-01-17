@@ -1,0 +1,2 @@
+from protoc_gen_grpcmodel.protoc_ast.models import PackageDescriptor, FileDescriptor, MessageDescriptor, EnumDescriptor, EnumValueDescriptor, OneofDescriptor, FieldDescriptor, ServiceDescriptor, MethodDescriptor
+from protoc_gen_grpcmodel.protoc_ast.parser import import_protobuf_to_ast

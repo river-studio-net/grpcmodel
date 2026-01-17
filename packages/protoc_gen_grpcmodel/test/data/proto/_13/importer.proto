@@ -1,0 +1,4 @@
+syntax = "proto3";
+
+// Located in my_project/protos/main.proto
+import "imported/imported.proto";

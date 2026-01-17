@@ -1,0 +1,20 @@
+[project]
+name = "protoc-gen-grpcmodel"
+version = "0.0.1"
+description = "Generate gRPC models from Protobuf files"
+readme = "README.md"
+authors = [
+    { name = "River Studio", email = "git@river-studio.net" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "protogen>=0.3.1",
+]
+
+[project.scripts]
+protoc-gen-grpcmodel = "protoc_gen_grpcmodel:main"
+generate-debug-data = "protoc_gen_grpcmodel.scripts.generate_debug_data:main"
+
+[build-system]
+requires = ["uv_build>=0.9.6,<0.10.0"]
+build-backend = "uv_build"
