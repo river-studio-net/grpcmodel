@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+enum Foo {
+  reserved 2, 15, 9 to 11, 40 to max;
+  reserved "FOO", "BAR";
+  FOO_UNSPECIFIED = 0;
+  FOO_STARTED = 1;
+  FOO_RUNNING = 3;
+  FOO_FINISHED = 4;
+}

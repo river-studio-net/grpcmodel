@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package nested;
+
+import "core/core_file.proto";
+
+message Container {
+  message Item {
+    core.User user = 1;
+    core.Status status = 2;
+  }
+
+  message Wrapper {
+    Item item = 1;
+    string note = 2;
+  }
+
+  Item item = 1;
+  repeated Wrapper wrappers = 2;
+}

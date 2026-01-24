@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package service;
+
+import "core/core_file.proto";
+import "nested/nested_file.proto";
+
+service AccountService {
+  rpc CreateUser(core.User) returns (nested.Container.Wrapper);
+  rpc GetProfile(core.Profile) returns (core.User);
+  rpc ListWrappers(nested.Container) returns (nested.Container);
+}
