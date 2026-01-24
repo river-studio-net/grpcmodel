@@ -1,4 +1,0 @@
-syntax = "proto3";
-
-import "old.proto";
-// You use definitions from old.proto and new.proto

@@ -1,3 +1,4 @@
+from typing import Any
 from protoc_gen_grpcmodel.protoc_ast.models import *
 import protogen
 

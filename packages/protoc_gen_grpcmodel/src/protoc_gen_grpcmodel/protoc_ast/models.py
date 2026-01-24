@@ -3,13 +3,14 @@ Based on the analysis presented at
 https://github.com/lyft/protoc-gen-star?tab=readme-ov-file#hierarchy.
 """
 
+from protoc_gen_grpcmodel.scripts.protoc_gen_grpcmodel.utils import field_default_argument
 from protogen import Method, EnumValue, Field, OneOf, Enum, Message, Service, File
 
 
 ProtogenNode = Method | EnumValue | Field | OneOf | Enum | Message | Service | File
 
 
-class Descriptor:
+class Descriptor[T]:
     def __init__(self, name: str, *, protogen_descriptor: ProtogenNode):
         self.name: str = name
         self.protogen_descriptor: ProtogenNode = protogen_descriptor
@@ -26,6 +27,9 @@ class Descriptor:
     @property
     def children(self) -> list["Descriptor"]:
         raise NotImplementedError("Children are not implemented for this descriptor")
+
+    def visit(self, visitor: "VisitorInterface[T]", **kwargs) -> T:
+        return visitor.visit(self, **kwargs)
 
 
 class PackageDescriptor(Descriptor):
@@ -81,7 +85,7 @@ class FileDescriptor(Descriptor):
     
     @property
     def children(self) -> list[Descriptor]:
-        return self.messages + self.enums + self.services
+        return self.enums + self.messages + self.services
 
 
 class MessageDescriptor(Descriptor):
@@ -160,6 +164,10 @@ class EnumValueDescriptor(Descriptor):
     @property
     def children(self) -> list[Descriptor]:
         return []
+    
+    @property
+    def value(self) -> int:
+        return self.protogen_descriptor.proto.number
 
 
 class OneofDescriptor(Descriptor):
@@ -191,6 +199,17 @@ class FieldDescriptor(Descriptor):
     @property
     def children(self) -> list[Descriptor]:
         return []
+    
+    @property
+    def python_name(self) -> str:
+        name = self.name
+        if json_name := self.protogen_descriptor.proto.json_name:
+            name = json_name
+        return name.lower().replace("-", "_")
+
+    @property
+    def description(self) -> str:
+        return self.protogen_descriptor.location.leading_comments.strip()
 
 
 class ServiceDescriptor(Descriptor):
@@ -222,3 +241,55 @@ class MethodDescriptor(Descriptor):
     @property
     def children(self) -> list[Descriptor]:
         return []
+
+
+class VisitorInterface[T]:
+    def visit(self, node: Descriptor, **kwargs) -> T:
+        match node:
+            case PackageDescriptor():
+                return self.visit_package(node, **kwargs)
+            case FileDescriptor():
+                return self.visit_file(node, **kwargs)
+            case MessageDescriptor():
+                return self.visit_message(node, **kwargs)
+            case EnumDescriptor():
+                return self.visit_enum(node, **kwargs)
+            case ServiceDescriptor():
+                return self.visit_service(node, **kwargs)
+            case OneofDescriptor():
+                return self.visit_oneof(node, **kwargs)
+            case MethodDescriptor():
+                return self.visit_method(node, **kwargs)
+            case EnumValueDescriptor():
+                return self.visit_enum_value(node, **kwargs)
+            case FieldDescriptor():
+                return self.visit_field(node, **kwargs)
+            case _:
+                raise NotImplementedError(f"Visitor not implemented for {type(node)}")
+
+    def visit_package(self, node: PackageDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_file(self, node: FileDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_message(self, node: MessageDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_enum(self, node: EnumDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_oneof(self, node: OneofDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_field(self, node: FieldDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_service(self, node: ServiceDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_method(self, node: MethodDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")
+
+    def visit_enum_value(self, node: EnumValueDescriptor, **kwargs) -> T:
+        raise NotImplementedError("Subclasses must implement this method")

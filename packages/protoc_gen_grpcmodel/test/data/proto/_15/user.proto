@@ -1,7 +1,0 @@
-syntax = "proto3";
-
-package user;
-
-import "package.proto";
-
-message User { package.Message1 message = 1; }

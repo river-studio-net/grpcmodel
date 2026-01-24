@@ -1,4 +1,0 @@
-syntax = "proto3";
-// old.proto
-// This is the proto that all clients are importing.
-import public "new.proto";
